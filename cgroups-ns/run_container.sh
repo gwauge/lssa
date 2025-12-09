@@ -4,6 +4,7 @@ set -e
 usage() {
   cat <<EOF
 Usage: $0 [-c cpu_percent] [-m memory_mb] <ns-name> <hostname>
+  Example: $0 -c 60 -m 300 c1 container1
 
 Options:
   -c    CPU quota in percent of a single CPU (default: 20)
