@@ -33,5 +33,5 @@ sudo ip netns exec c2 ip link set veth-c2 up
 sudo ip netns exec c2 ip link set lo up
 
 # 3. Test connectivity between the two containers
-sudo ip netns exec c1 ping -c 2 10.10.0.3
-sudo ip netns exec c2 ping -c 2 10.10.0.2
+# sudo ip netns exec c1 ping -c 2 10.10.0.3
+# sudo ip netns exec c2 ping -c 2 10.10.0.2

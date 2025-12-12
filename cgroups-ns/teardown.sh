@@ -2,7 +2,7 @@
 set -e
 
 # Delete qdisc from container 1
-sudo ip netns exec c1 tc qdisc del dev veth-c1 root 2>/dev/null || true
+./remove_tc_limit.sh
 
 # Delete namespaces
 sudo ip netns del c1 2>/dev/null || true

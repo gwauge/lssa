@@ -135,3 +135,6 @@ sudo ip netns exec "$NS" \
     bash
   "
 echo "Exited container $HOSTNAME."
+echo "Usage stats:"
+cat "$CONTAINER_CG/cpu.stat"
+
