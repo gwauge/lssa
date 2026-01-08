@@ -1,0 +1,40 @@
+services:
+  # Service 1: LLM via ollama
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mlops_llm_engine
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Service 2: Image Classification via TensorFlow Serving
+  tf_serving:
+    image: tensorflow/serving:latest-gpu
+    container_name: mlops_vision_engine
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      - MODEL_NAME=classifier
+      # Critical for sharing GPU: Stop TensorFlow from grabbing ALL memory immediately
+      - TF_FORCE_GPU_ALLOW_GROWTH=true
+    volumes:
+      # Mount the local models folder to the container's model folder
+      - ./models:/models
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_storage:

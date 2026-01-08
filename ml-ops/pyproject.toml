@@ -1,0 +1,11 @@
+[project]
+name = "ml-ops"
+version = "0.1.0"
+description = "ML Ops assignments for LSSA lecture"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.4.0",
+    "requests>=2.32.5",
+    "tensorflow>=2.20.0",
+]
